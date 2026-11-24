@@ -1,26 +1,226 @@
 @import "tailwindcss";
 
+/* ── Design tokens ─────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #101113;
+  --bone: #ece8e1;
+  --mute: #a7a39c;
+  --body: #d6d2cb;
+  --signal: #ff6a1a;
+  --rule: rgba(236, 232, 225, 0.16);
+
+  --gutter: clamp(20px, 4vw, 56px);
+  --bar-h: 84px; /* sticky work bar offset */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background-color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  color: var(--bone);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Page root: clip, not hidden — hidden breaks position: sticky. */
+.o-root {
+  overflow-x: clip;
+}
+
+.o-mono {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+.gutter {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* Display type: huge, expanded, tight. */
+.o-display {
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.04em;
+}
+
+/* ── Links & buttons ───────────────────────────────────────── */
+.o-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.35s var(--ease-out);
+}
+.o-link:hover {
+  background-size: 100% 1px;
+}
+
+.o-cta {
+  transition: transform 0.35s var(--ease-out);
+}
+.o-cta:hover {
+  transform: translateY(-2px);
+}
+
+.o-cta:focus-visible,
+.o-link:focus-visible,
+.w-tab:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* ── Raking light from the left ────────────────────────────── */
+.o-light {
+  pointer-events: none;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 60% 90% at -6% 50%, #000 0%, rgba(0, 0, 0, 0.55) 18%, rgba(0, 0, 0, 0.22) 38%, transparent 70%);
+  mask-image: radial-gradient(ellipse 60% 90% at -6% 50%, #000 0%, rgba(0, 0, 0, 0.55) 18%, rgba(0, 0, 0, 0.22) 38%, transparent 70%);
+}
+
+/* ── Hero ──────────────────────────────────────────────────── */
+@keyframes oFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-14px) rotate(0.8deg); }
+}
+.o-float {
+  animation: oFloat 7s ease-in-out infinite;
+}
+.o-ch {
+  display: inline-block;
+}
+
+/* Intro gate (class set by an inline script in layout.tsx). GSAP makes these
+   visible when the intro starts; the failsafe reveals them if it never does. */
+@keyframes introFailsafe {
+  to { visibility: visible; }
+}
+.js-intro .intro-hide {
+  visibility: hidden;
+  animation: introFailsafe 0s 2.5s forwards;
+}
+
+.o-disk {
+  right: clamp(24px, 9vw, 160px);
+  top: 13%;
+  width: clamp(280px, 33vw, 480px);
+}
+
+/* ── Work ──────────────────────────────────────────────────── */
+/* Palette changes fade. Never transition opacity/transform on anything GSAP
+   animates (.w-fn boxes carry .o-acc): GSAP would read a mid-transition value. */
+.o-work,
+.o-acc {
+  transition: background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), color 0.6s ease, border-color 0.6s ease;
+}
+.w-light {
+  transition: background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
+}
+
+.w-art {
+  min-height: calc(100vh - var(--bar-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px 0;
+}
+
+.w-side {
+  position: sticky;
+  top: var(--bar-h);
+  height: calc(100vh - var(--bar-h));
+}
+.w-obj {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+}
+.w-inl {
+  display: none;
+}
+
+.w-hl {
+  background-color: var(--acc);
+  color: var(--on);
+  border-color: var(--acc) !important;
+}
+
+.w-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 2px;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 16px;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.w-tab:hover {
+  border-color: currentColor;
+}
+.w-tab[aria-current="true"] {
+  background-color: var(--acc);
+  color: var(--on);
+  border-color: var(--acc);
+}
+
+.w-bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .o-nav {
+    display: none !important;
+  }
+  .o-disk {
+    right: -6%;
+    width: 58vw;
+    top: 20%;
+  }
+  .w-side {
+    display: none !important;
+  }
+  .w-inl {
+    display: block;
+    margin-bottom: 28px;
+  }
+  .w-art {
+    min-height: 0;
+  }
+}
+
+/* ── Reduced motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .o-float {
+    animation: none;
+  }
+  .o-cta,
+  .o-link {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

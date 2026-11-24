@@ -1,0 +1,7 @@
+Read CLAUDE.md fully, and open reference/design-prototype.html for the visual and motion reference.
+
+Build my portfolio in this folder as a Next.js 15 (App Router) + TypeScript + Tailwind project, exactly as CLAUDE.md specifies. Scaffold with create-next-app (src dir, App Router, Tailwind, ESLint). If it refuses because the folder isn't empty, scaffold into a temporary subfolder and move everything up, keeping CLAUDE.md, public/images and reference/ untouched.
+
+Then install gsap and @gsap/react, build the sections in the file layout from CLAUDE.md, and leave every TODO placeholder clearly marked.
+
+Before you finish: run npm run build and npm run lint and fix anything they report, then start the dev server and tell me the URL. Make a plan first and show it to me before writing code.

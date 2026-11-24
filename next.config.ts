@@ -1,7 +1,9 @@
-import type { NextConfig } from "next";
+import path from 'node:path';
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Pin the workspace root: a stray lockfile higher up confuses Next's inference.
+  outputFileTracingRoot: path.join(__dirname),
 };
 
 export default nextConfig;
