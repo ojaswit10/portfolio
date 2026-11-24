@@ -55,8 +55,7 @@ export default function Hero({ github, resume }: Props) {
           <a href="#experience" className="o-link">Experience</a>
           <a href="#contact" className="o-link">Contact</a>
         </div>
-        {/* TODO: résumé PDF URL (links.resume in src/data/profile.ts) */}
-        <a href={resume || '#'} className="o-link o-mono" style={{ fontSize: 13 }}>
+        <a href={resume || '#'} target="_blank" rel="noreferrer" className="o-link o-mono" style={{ fontSize: 13 }}>
           Résumé ↗
         </a>
       </nav>

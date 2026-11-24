@@ -225,17 +225,19 @@ export default function Work({ projects }: Props) {
                 <p className="o-mono m-0" style={{ flex: '1 1 260px', fontSize: 12.5, lineHeight: 1.7, opacity: 0.85 }}>
                   {q.stack}
                 </p>
-                {/* TODO: repo URL (projects[].code in src/data/projects.ts) */}
-                <a
-                  href={q.code}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="o-cta o-acc inline-flex items-center"
-                  style={{ minHeight: 46, padding: '0 20px', backgroundColor: 'var(--acc)', color: 'var(--on)', fontSize: 14, fontWeight: 800, borderRadius: 2 }}
-                >
-                  Code ↗
-                </a>
-                {q.live ? (
+                {/* Accent button: the repo, or the live site when the code is private */}
+                {(q.code || q.live) && (
+                  <a
+                    href={q.code || q.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="o-cta o-acc inline-flex items-center"
+                    style={{ minHeight: 46, padding: '0 20px', backgroundColor: 'var(--acc)', color: 'var(--on)', fontSize: 14, fontWeight: 800, borderRadius: 2 }}
+                  >
+                    {q.code ? 'Code ↗' : 'Live ↗'}
+                  </a>
+                )}
+                {q.code && q.live ? (
                   <a href={q.live} target="_blank" rel="noreferrer" className="o-link" style={{ fontSize: 14, fontWeight: 700 }}>
                     Live ↗
                   </a>

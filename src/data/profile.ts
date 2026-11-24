@@ -6,7 +6,7 @@ export const links = {
   github: 'https://github.com/ojaswit10',
   linkedin: 'https://www.linkedin.com/in/ojaswit-singh-892b86326',
   leetcode: 'https://leetcode.com/u/qdXftJ2zdV',
-  resume: '', // TODO: résumé PDF URL
+  resume: 'https://drive.google.com/file/d/1FkOGZqDHoXimwHN0xI408uyGI4Rous4P/view',
 };
 
 export const jobs: Job[] = [
