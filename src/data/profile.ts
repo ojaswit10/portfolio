@@ -10,12 +10,12 @@ export const links = {
 };
 
 export const jobs: Job[] = [
-  { org: 'Origennt', role: 'Software Development Engineer', when: 'Oct 2026 – now',
-    text: 'Built the DPR reporting pipeline in Google Apps Script. Migrating the company website from HTML and CSS to Next.js and TypeScript (in progress).' },
+  { org: 'Origennt', role: 'SDE Intern', when: 'Oct 2026 – now',
+    text: 'Built the DPR (daily performance report), an HR dashboard in Google Apps Script that pulls attendance from Jibble and task assignments from Notion, then charts each employee’s workload and cost, replacing manual tracking. Now moving the company website from static HTML and CSS to Next.js and TypeScript.' },
   { org: 'GeeksforGeeks KIIT', role: 'Technical Team Member', when: 'Dec 2025 – now',
     text: 'Rebuilt the KIITKatalog interface in React and Tailwind from the design team’s designs. Backend for club projects, and 100+ interviews for web dev recruitment.' },
   { org: 'KIIT, Bhubaneswar', role: 'B.Tech, Computer Science', when: '2024 – 2028',
-    text: 'CGPA 8.44. Data structures, databases, operating systems, computer networks, algorithms.' },
+    text: 'CGPA 8.44.' },
 ];
 
 export const skills: Skill[] = [

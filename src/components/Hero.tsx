@@ -63,7 +63,7 @@ export default function Hero({ github, resume }: Props) {
       <div className="gutter relative flex flex-auto flex-col justify-center pb-12">
         <p className="o-mono o-fade intro-hide mb-[18px] flex flex-wrap items-center gap-2.5" style={{ fontSize: 13, color: 'var(--mute)' }}>
           <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ backgroundColor: 'var(--signal)' }} />
-          <span>Open to summer internships · B.Tech CSE, KIIT · SDE at Origennt</span>
+          <span>Open to summer internships · B.Tech CSE, KIIT · SDE intern at Origennt</span>
         </p>
 
         <h1

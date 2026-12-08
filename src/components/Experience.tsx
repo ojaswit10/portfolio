@@ -8,7 +8,7 @@ export default function Experience({ jobs, skills }: Props) {
     <section id="experience" className="gutter" style={{ paddingTop: 'clamp(72px, 10vw, 128px)', paddingBottom: 'clamp(72px, 10vw, 128px)' }}>
       <Reveal>
         <h2 className="o-display mb-12" style={{ fontSize: 'clamp(40px, 5.4vw, 80px)', lineHeight: 0.9 }}>
-          Where I work
+          Experience
         </h2>
       </Reveal>
 

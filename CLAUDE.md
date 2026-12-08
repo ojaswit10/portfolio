@@ -53,7 +53,7 @@ Rules from the design (keep them):
 ### 1. Hero (`min-height: clamp(680px, 100vh, 920px)`)
 - Light layer: `--signal`, opacity 0.42.
 - Nav row: "Ojaswit Singh" (Archivo 900, 18px, stretch 125%) · links Work / Experience / Contact (anchors) · "Résumé ↗" (mono, href TODO). Nav links hide under 900px.
-- Mono line with an 8px signal dot: `Open to summer internships · B.Tech CSE, KIIT · SDE at Origennt`
+- Mono line with an 8px signal dot: `Open to summer internships · B.Tech CSE, KIIT · SDE intern at Origennt`
 - H1 "OJASWIT": `clamp(64px, 13.4vw, 196px)`, each letter in its own inline-block span (for the intro), `overflow: hidden` on the h1 so letters rise out of a slot, `text-shadow: 0.07em 0.03em 0.12em rgba(0,0,0,.6)`.
 - Below: tagline (19–23px, 500) `I build things end to end. From the database down to the bootloader.` + CTA "See the work ↓" (signal bg, ink text → #work) + "GitHub ↗" link. Right-aligned mono caption: `fig. 01 · what's underneath`.
 - Floating object: `hero-board.webp` (vintage circuit board), absolute, `right: clamp(24px, 9vw, 160px); top: 13%; width: clamp(280px, 33vw, 480px)`, slow CSS float (7s ease-in-out, ±14px, ±1deg rotate), drop-shadow right. Under 900px: `right:-6%; width:58vw; top:20%`.
@@ -67,7 +67,7 @@ Layout: section background/text/accent come from the ACTIVE project and transiti
 - Under 900px: hide the sticky object column; show each project's image at the top of its article instead (max-height 260px). Bar tabs wrap.
 
 ### 3. Experience (`#experience`)
-H2 "Where I work" (display style, `clamp(40px, 5.4vw, 80px)`). Rows separated by `--rule`: org (22px/800) + mono role · paragraph (16px, `--body`, max 640px) · mono dates. Then a 4-column wrap of skills (mono label + mono list).
+H2 "Experience" (display style, `clamp(40px, 5.4vw, 80px)`). Rows separated by `--rule`: org (22px/800) + mono role · paragraph (16px, `--body`, max 640px) · mono dates. Then a 4-column wrap of skills (mono label + mono list).
 
 ### 4. Contact (`#contact`)
 Mono "Contact" → H2 "Let's build / something." (`clamp(48px, 8vw, 128px)`) → email as a large signal-colored link (`mailto:`) → footer row: GitHub / LinkedIn / LeetCode links · `© 2026 Ojaswit Singh · Bhubaneswar`.
@@ -174,7 +174,7 @@ export const links = {
 };
 
 export const jobs = [
-  { org: 'Origennt', role: 'Software Development Engineer', when: 'Oct 2026 – now',
+  { org: 'Origennt', role: 'SDE Intern', when: 'Oct 2026 – now',
     text: 'Built the DPR reporting pipeline in Google Apps Script. Migrating the company website from HTML and CSS to Next.js and TypeScript (in progress).' },
   { org: 'GeeksforGeeks KIIT', role: 'Technical Team Member', when: 'Dec 2025 – now',
     text: 'Rebuilt the KIITKatalog interface in React and Tailwind from the design team’s designs. Backend for club projects, and 100+ interviews for web dev recruitment.' },
